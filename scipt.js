@@ -46,7 +46,7 @@ const produtos = [
         id: 5,
         nome: "Lixeira Smart Automática com Sensor Infravermelho",
         preco: 34.62,
-        imagem: "img_02/lixeira.png",
+        imagem: "img_02/Lixeira.png",
         loja: "mercado-livre",
         link: "https://meli.la/28Q5663"
     },
