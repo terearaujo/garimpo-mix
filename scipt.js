@@ -1,0 +1,295 @@
+
+
+// ================================
+// CADASTRO DOS PRODUTOS
+// ================================
+
+const produtos = [
+
+    {
+        id: 1,
+        nome: "Alvejante Percarbonato de Sódio Calisul",
+        preco: 79.90,
+        imagem: "img_02/alvejante.png",
+        loja: "shopee",
+        link: "https://s.shopee.com.br/2gDSqdpeNz"
+    },
+
+    {
+        id: 2,
+        nome: "Suplemento em Cápsulas Brain+",
+        preco: 62.39,
+        imagem: "img_02/Brain+.png",
+        loja: "mercado-livre",
+        link: "https://meli.la/1h7k9uj"
+    },
+
+    {
+        id: 3,
+        nome: "Jogo de Pratos Aparelho de Jantar",
+        preco: 236.20,
+        imagem: "img_02/pratos.png",
+        loja: "mercado-livre",
+        link: "https://meli.la/2AFMu1R"
+    },
+
+    {
+        id: 4,
+        nome: "Kit 04 Capas de Almofadas Decorativas",
+        preco: 31.90,
+        imagem: "img_02/almofadas.png",
+        loja: "shopee",
+        link: "https://s.shopee.com.br/9AQwc0r1UW"
+    },
+
+    {
+        id: 5,
+        nome: "Lixeira Smart Automática com Sensor Infravermelho",
+        preco: 34.62,
+        imagem: "img_02/lixeira.png",
+        loja: "mercado-livre",
+        link: "https://meli.la/28Q5663"
+    },
+
+    {
+        id: 6,
+        nome: "Espelho Verona Oval Base Reta",
+        preco: 39.90,
+        imagem: "img_02/espelho.png",
+        loja: "shopee",
+        link: "https://s.shopee.com.br/7AfsGotDE0"
+    }
+
+];
+
+
+// ================================
+// ELEMENTOS DO HTML
+// ================================
+
+const listaProdutos =
+    document.getElementById("lista-produtos");
+
+const botoesLojas =
+    document.querySelectorAll(".botao-loja");
+
+
+// ================================
+// FORMATAÇÃO DO PREÇO
+// ================================
+
+function formatarPreco(valor) {
+
+    return valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+
+}
+
+
+// ================================
+// CRIAÇÃO DOS CARDS
+// ================================
+
+function criarCard(produto) {
+
+    const card = document.createElement("article");
+
+    card.className = "produto";
+
+    const imagem = document.createElement("img");
+    imagem.src = produto.imagem;
+    imagem.alt = produto.nome;
+    imagem.loading = "lazy";
+
+    const nome = document.createElement("h2");
+    nome.className = "produto-nome";
+    nome.textContent = produto.nome;
+
+    const preco = document.createElement("p");
+    preco.className = "produto-preco";
+    preco.textContent = formatarPreco(produto.preco);
+
+    const botao = document.createElement("a");
+    botao.className = "botao-produto";
+    botao.href = produto.link;
+    botao.target = "_blank";
+    botao.rel = "noopener noreferrer sponsored";
+    botao.textContent = "CLIQUE AQUI";
+
+    card.append(imagem, nome, preco, botao);
+
+    return card;
+
+}
+
+
+// ================================
+// FILTRAGEM DOS PRODUTOS
+// ================================
+
+function exibirProdutos(loja) {
+
+    listaProdutos.replaceChildren();
+
+    let produtosFiltrados;
+
+
+    // PÁGINA PRINCIPAL: TODAS AS LOJAS
+
+    if (loja === "inicio") {
+
+        produtosFiltrados = produtos;
+
+    } else {
+
+        // EXIBE APENAS A LOJA SELECIONADA
+
+        produtosFiltrados = produtos.filter(
+            produto => produto.loja === loja
+        );
+
+    }
+
+
+    // INSERE OS CARDS NA PÁGINA
+
+    produtosFiltrados.forEach(produto => {
+
+        listaProdutos.appendChild(
+            criarCard(produto)
+        );
+
+    });
+
+
+    // IDENTIFICA A LOJA SELECIONADA
+
+    botoesLojas.forEach(botao => {
+
+        const ativo = botao.dataset.loja === loja;
+
+        botao.classList.toggle("ativo", ativo);
+
+        if (ativo) {
+            botao.setAttribute("aria-current", "page");
+        } else {
+            botao.removeAttribute("aria-current");
+        }
+
+    });
+
+}
+
+
+// ================================
+// NAVEGAÇÃO
+// ================================
+
+function navegar() {
+
+    const pagina = window.location.hash.replace("#", "");
+
+
+    // PÁGINA SHOPEE
+
+    if (pagina === "shopee") {
+
+        exibirProdutos("shopee");
+
+        document.title = "Shopee | Garimpo Mix";
+
+
+    // PÁGINA MERCADO LIVRE
+
+    } else if (pagina === "mercado-livre") {
+
+        exibirProdutos("mercado-livre");
+
+        document.title = "Mercado Livre | Garimpo Mix";
+
+
+    // PÁGINA PRINCIPAL
+
+    } else {
+
+        exibirProdutos("inicio");
+
+        document.title = "Garimpo Mix";
+
+    }
+
+}
+
+
+// DETECTA A TROCA DE PÁGINA
+
+window.addEventListener("hashchange", navegar);
+
+
+// RETORNA AO TOPO AO CLICAR NO LOGOTIPO
+
+document.querySelectorAll('a[href="#inicio"]')
+    .forEach(logo => {
+
+        logo.addEventListener("click", () => {
+
+            window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches ? "auto" : "smooth"
+            });
+
+        });
+
+    });
+
+
+// CONTROLE DA ANIMAÇÃO
+
+const video = document.getElementById("banner-video");
+const controle = document.getElementById("controle-video");
+
+function atualizarControle() {
+
+    controle.innerHTML = video.paused
+        ? '<i class="fa-solid fa-play"></i>'
+        : '<i class="fa-solid fa-pause"></i>';
+
+    controle.setAttribute(
+        "aria-label",
+        video.paused ? "Reproduzir animação" : "Pausar animação"
+    );
+
+}
+
+controle.addEventListener("click", async () => {
+
+    if (video.paused) {
+        try {
+            await video.play();
+        } catch (erro) {
+            console.warn("Não foi possível reproduzir o vídeo.");
+        }
+    } else {
+        video.pause();
+    }
+
+});
+
+video.addEventListener("play", atualizarControle);
+video.addEventListener("pause", atualizarControle);
+
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.autoplay = false;
+    video.pause();
+}
+
+atualizarControle();
+
+
+// INICIA A PÁGINA
+
+navegar();

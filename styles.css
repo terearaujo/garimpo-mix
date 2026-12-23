@@ -1,0 +1,542 @@
+
+/* =========================
+   IDENTIDADE VISUAL
+========================= */
+
+:root {
+
+    /* ALTERAR AQUI: CORES */
+
+    --laranja: #FC6731;
+    --laranja-claro: #FFD0BD;
+    --branco: #FFFFFF;
+    --preto: #171717;
+    --amarelo: #FFE600;
+
+    /* ALTERAR AQUI: TIPOGRAFIA */
+
+    --fonte: 'Poppins', sans-serif;
+
+}
+
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fonte);
+    background: var(--branco);
+    color: var(--preto);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #171717;
+    outline-offset: 4px;
+}
+
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.cabecalho {
+    width: 100%;
+    padding: 25px 3%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: var(--branco);
+}
+
+
+/* ALTERAR AQUI: TAMANHO DO LOGOTIPO */
+
+.logo img {
+    width: 240px;
+    height: auto;
+}
+
+
+/* REDES SOCIAIS */
+
+.redes-sociais {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.redes-sociais a {
+    color: var(--laranja);
+    font-size: 30px;
+    transition: transform 0.2s;
+}
+
+.redes-sociais a:hover {
+    transform: scale(1.1);
+}
+
+
+/* =========================
+   ANIMAÇÃO
+========================= */
+
+.hero {
+    width: 100%;
+    position: relative;
+    background: var(--branco);
+    overflow: hidden;
+}
+
+
+/* ALTERAR AQUI: ALTURA DO BANNER */
+
+.hero video {
+    display: block;
+    width: 100%;
+    height: 55vw;
+    object-fit: contain;
+}
+
+#controle-video {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    background: #eeeeee;
+    cursor: pointer;
+}
+
+
+/* =========================
+   ÁREA LARANJA
+========================= */
+
+.conteudo {
+    background: var(--laranja);
+
+    /* ALTERAR AQUI: ALTURA E ESPAÇAMENTO */
+
+    min-height: 102vw;
+    padding: 8.3vw 2% 8vw;
+}
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+}
+
+
+/* =========================
+   BENEFÍCIOS
+========================= */
+
+.beneficios {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 1.5vw;
+    margin: 0 3.5% 9vw;
+}
+
+.beneficio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: var(--laranja-claro);
+    border-radius: 22px;
+
+    padding: 1.5vw 1vw;
+    min-height: 9vw;
+}
+
+.icone {
+    width: 3.5vw;
+    height: 3.5vw;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--branco);
+    color: var(--laranja);
+
+    border-radius: 50%;
+    font-size: 1.5vw;
+}
+
+.beneficio h3 {
+    font-size: clamp(10px, 1vw, 18px);
+    font-weight: 700;
+}
+
+.beneficio p {
+    font-size: clamp(9px, 0.8vw, 15px);
+    line-height: 1.4;
+}
+
+
+/* =========================
+   GRADE DO CATÁLOGO
+========================= */
+
+.catalogo {
+    display: grid;
+
+    /* QUATRO COLUNAS IGUAL AO FIGMA */
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 1.5vw;
+    align-items: stretch;
+}
+
+
+/* =========================
+   BOTÕES DAS LOJAS
+========================= */
+
+.filtros {
+
+    /* OCUPA AS DUAS PRIMEIRAS COLUNAS */
+
+    grid-column: span 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    gap: 7.5vw;
+}
+
+
+/* ALTERAR AQUI: TAMANHO DOS BOTÕES */
+
+.botao-loja {
+    width: 52%;
+    height: 8.5vw;
+
+    padding: 1.5vw 2vw;
+    border-radius: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.2s;
+}
+
+.botao-loja img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.shopee {
+    background: var(--branco);
+}
+
+.mercado {
+    background: var(--amarelo);
+}
+
+.botao-loja:hover {
+    transform: scale(1.03);
+}
+
+.botao-loja.ativo {
+    box-shadow: 0 0 0 3px #171717;
+}
+
+
+/* =========================
+   CARDS DOS PRODUTOS
+========================= */
+
+.lista-produtos {
+    display: contents;
+}
+
+.produto {
+    background: var(--branco);
+
+    /* ALTERAR AQUI: TAMANHO DOS CARDS */
+
+    border-radius: 22px;
+    min-height: 36vw;
+    padding: 1.3vw;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* IMAGEM DO PRODUTO */
+
+.produto img {
+    width: 100%;
+    height: 21vw;
+
+    object-fit: contain;
+    border-radius: 10px;
+
+    margin-bottom: 12px;
+}
+
+
+/* NOME DO PRODUTO */
+
+.produto-nome {
+    width: 100%;
+
+    color: #B9380B;
+    font-size: clamp(12px, 1.15vw, 20px);
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    margin-bottom: 10px;
+}
+
+
+/* PREÇO */
+
+.produto-preco {
+    color: #B9380B;
+    font-size: clamp(14px, 1.5vw, 24px);
+    font-weight: 700;
+    margin-top: auto;
+    margin-bottom: 10px;
+}
+
+
+/* BOTÃO CLIQUE AQUI */
+
+.botao-produto {
+    width: 85%;
+    min-height: 30px;
+
+    padding: 6px 10px;
+
+    background: var(--laranja);
+    color: var(--preto);
+
+    border-radius: 30px;
+
+    font-size: clamp(10px, 1vw, 17px);
+    font-weight: 700;
+    text-align: center;
+
+    transition: background 0.2s;
+}
+
+.botao-produto:hover {
+    background: #E85A27;
+}
+
+
+/* =========================
+   RODAPÉ
+========================= */
+
+.rodape {
+    background: var(--branco);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4vw;
+}
+
+
+/* ALTERAR AQUI: TAMANHO DO MASCOTE */
+
+.rodape img {
+    width: 13vw;
+    height: auto;
+}
+
+
+/* =========================
+   RESPONSIVIDADE - TABLET
+========================= */
+
+@media (max-width: 1024px) {
+
+    .logo img {
+        width: 160px;
+    }
+
+    .redes-sociais a {
+        font-size: 25px;
+    }
+
+    .beneficio {
+        border-radius: 14px;
+        padding: 12px;
+    }
+
+    .botao-loja {
+        border-radius: 15px;
+    }
+
+    .produto {
+        border-radius: 15px;
+    }
+
+}
+
+
+/* =========================
+   RESPONSIVIDADE - CELULAR
+========================= */
+
+@media (max-width: 600px) {
+
+    .cabecalho {
+        padding: 20px 15px;
+    }
+
+    .logo img {
+        width: 100px;
+    }
+
+    .redes-sociais {
+        gap: 15px;
+    }
+
+    .redes-sociais a {
+        font-size: 20px;
+    }
+
+    .hero video {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .conteudo {
+        min-height: 100vh;
+        padding: 30px 12px 60px;
+    }
+
+    .beneficios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+        margin: 0 0 35px;
+    }
+
+    .beneficio {
+        min-height: 90px;
+        gap: 8px;
+    }
+
+    .icone {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+    .catalogo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .filtros {
+        grid-column: 1 / -1;
+
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+
+        margin-bottom: 15px;
+    }
+
+    .botao-loja {
+        width: 50%;
+        height: 60px;
+        padding: 12px;
+    }
+
+    .produto {
+        min-height: 270px;
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .produto img {
+        height: 150px;
+    }
+
+    .produto-nome {
+        font-size: 11px;
+    }
+
+    .produto-preco {
+        font-size: 15px;
+    }
+
+    .botao-produto {
+        width: 100%;
+        font-size: 11px;
+    }
+
+    .rodape {
+        padding: 25px;
+    }
+
+    .rodape img {
+        width: 90px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+
+}

@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Garimpo Mix</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="scipt.js" defer></script>
+</head>
+
+<body>
+
+    <!-- =========================
+         CABEÇALHO
+    ========================== -->
+
+    <header class="cabecalho">
+
+        <!-- LOGOTIPO - RETORNA AO INÍCIO -->
+
+        <a href="#inicio" class="logo">
+
+            <img src="img/logo_icone.png"
+                 alt="Garimpo Mix">
+
+        </a>
+
+        <!-- ALTERAR AQUI: LINKS DAS REDES SOCIAIS -->
+
+        <nav class="redes-sociais">
+
+            <a href="https://www.instagram.com/achadinho.mixofc/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram">
+
+                <i class="fa-brands fa-instagram"></i>
+
+            </a>
+
+            <a href="https://www.tiktok.com/@achadinho.mixofc?lang=pt-BR"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="TikTok">
+
+                <i class="fa-brands fa-tiktok"></i>
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         ANIMAÇÃO PRINCIPAL
+    ========================== -->
+
+    <section class="hero">
+
+        <video autoplay muted loop playsinline
+               id="banner-video">
+
+            <source
+                src="img/Animated_logo_reveal_of_mascot_a0e6ab0c.mp4"
+                type="video/mp4">
+
+        </video>
+
+        <button id="controle-video"
+                aria-label="Pausar animação">
+            <i class="fa-solid fa-pause"></i>
+        </button>
+
+    </section>
+
+
+    <!-- =========================
+         ÁREA LARANJA
+    ========================== -->
+
+    <main class="conteudo">
+
+        <div class="container">
+
+            <!-- BENEFÍCIOS -->
+
+            <section class="beneficios">
+
+                <article class="beneficio">
+
+                    <div class="icone">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+
+                    <div>
+                        <h3>Curadoria diária</h3>
+                        <p>Selecionamos os achadinhos mais queridos todos os dias.</p>
+                    </div>
+
+                </article>
+
+
+                <article class="beneficio">
+
+                    <div class="icone">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div>
+
+                    <div>
+                        <h3>Cupons e ofertas</h3>
+                        <p>Encontre as melhores ofertas para suas compras.</p>
+                    </div>
+
+                </article>
+
+
+                <article class="beneficio">
+
+                    <div class="icone">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+
+                    <div>
+                        <h3>Compras na Shopee</h3>
+                        <p>Segurança e praticidade na hora de comprar.</p>
+                    </div>
+
+                </article>
+
+
+                <article class="beneficio">
+
+                    <div class="icone">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </div>
+
+                    <div>
+                        <h3>Preços atualizados</h3>
+                        <p>Confira os preços diretamente nas lojas.</p>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =========================
+                 CATÁLOGO DE PRODUTOS
+            ========================== -->
+
+            <section class="catalogo">
+
+                <!-- BOTÕES DAS PLATAFORMAS -->
+
+                <nav class="filtros">
+
+                    <!-- SHOPEE -->
+
+                    <a href="#shopee"
+                       class="botao-loja shopee"
+                       data-loja="shopee">
+
+                        <img src="img/logo_shoppe.png"
+                             alt="Shopee">
+
+                    </a>
+
+
+                    <!-- MERCADO LIVRE -->
+
+                    <a href="#mercado-livre"
+                       class="botao-loja mercado"
+                       data-loja="mercado-livre">
+
+                        <img src="img/Logo_mercaddo_livre.png"
+                             alt="Mercado Livre">
+
+                    </a>
+
+                </nav>
+
+
+                <!-- PRODUTOS INSERIDOS PELO JAVASCRIPT -->
+
+                <div id="lista-produtos"
+                     class="lista-produtos"
+                     aria-live="polite">
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         RODAPÉ
+    ========================== -->
+
+    <footer class="rodape">
+
+        <a href="#inicio">
+
+            <img src="img/logootipo.png"
+                             alt="achaddinho_mix">
+        </a>
+
+    </footer>
+
+</body>
+
+</html>
