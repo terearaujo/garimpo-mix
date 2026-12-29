@@ -293,3 +293,95 @@ atualizarControle();
 // INICIA A PÁGINA
 
 navegar();
+
+// Consentimento de cookies e Google Analytics
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const analyticsID = "G-7CKMCJKW0S";
+
+  const banner = document.getElementById("cookie-banner");
+  const accept = document.getElementById("accept-cookies");
+  const reject = document.getElementById("reject-cookies");
+  const settings = document.getElementById("cookie-settings");
+
+  let analyticsLoaded = false;
+
+  function loadAnalytics() {
+
+    if (analyticsLoaded) return;
+
+    analyticsLoaded = true;
+
+    window["ga-disable-" + analyticsID] = false;
+
+    window.dataLayer = window.dataLayer || [];
+
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+
+    gtag("js", new Date());
+    gtag("config", analyticsID);
+
+    const script = document.createElement("script");
+
+    script.async = true;
+
+    script.src =
+      "https://www.googletagmanager.com/gtag/js?id=" +
+      analyticsID;
+
+    document.head.appendChild(script);
+  }
+
+  const consent = localStorage.getItem("cookieConsent");
+
+  if (consent === "accepted") {
+    loadAnalytics();
+  } else if (consent !== "rejected") {
+    banner.hidden = false;
+  }
+
+  accept.addEventListener("click", function () {
+
+    localStorage.setItem("cookieConsent", "accepted");
+
+    banner.hidden = true;
+
+    loadAnalytics();
+  });
+
+  reject.addEventListener("click", function () {
+
+    localStorage.setItem("cookieConsent", "rejected");
+
+    window["ga-disable-" + analyticsID] = true;
+
+    document.cookie.split(";").forEach(function (cookie) {
+
+      const name = cookie.split("=")[0].trim();
+
+      if (name === "_ga" || name.startsWith("_ga_")) {
+
+        document.cookie =
+          name + "=; Max-Age=0; path=/";
+
+        document.cookie =
+          name + "=; Max-Age=0; path=/; domain=" +
+          location.hostname;
+      }
+    });
+
+    banner.hidden = true;
+
+    if (analyticsLoaded) {
+      location.reload();
+    }
+  });
+
+  settings.addEventListener("click", function () {
+    banner.hidden = false;
+  });
+
+});
