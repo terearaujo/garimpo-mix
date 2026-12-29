@@ -118,12 +118,57 @@ function criarCard(produto) {
     botao.rel = "noopener noreferrer sponsored";
     botao.textContent = "CLIQUE AQUI";
 
+    // RASTREAMENTO DO CLIQUE NO PRODUTO
+
+botao.addEventListener("click", () => {
+
+    const dadosProduto = {
+        product_id: produto.id,
+        product_name: produto.nome,
+        product_price: produto.preco,
+        product_store: produto.loja,
+        currency: "BRL"
+    };
+
+    registrarEvento("click_product", dadosProduto);
+
+    if (produto.loja === "shopee") {
+
+        registrarEvento("click_shopee", dadosProduto);
+
+    } else if (produto.loja === "mercado-livre") {
+
+        registrarEvento("click_mercado_livre", dadosProduto);
+
+    }
+
+});
     card.append(imagem, nome, preco, botao);
 
     return card;
 
 }
 
+// ================================
+// RASTREAMENTO DE EVENTOS - GA4
+// ================================
+
+function registrarEvento(evento, parametros = {}) {
+
+    const consentimento =
+        localStorage.getItem("cookieConsent");
+
+    if (
+        consentimento === "accepted" &&
+        typeof window.gtag === "function" &&
+        !window["ga-disable-G-7CKMCJKW0S"]
+    ) {
+
+        window.gtag("event", evento, parametros);
+
+    }
+
+}
 
 // ================================
 // FILTRAGEM DOS PRODUTOS
