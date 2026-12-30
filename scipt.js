@@ -58,8 +58,52 @@ const produtos = [
         imagem: "img_02/espelho.png",
         loja: "shopee",
         link: "https://s.shopee.com.br/7AfsGotDE0"
-    }
+    },
 
+    {
+    id: 7,
+    nome: "Jogo de Jantar 12 Peças com Pratos Egípcios e Taças Diamond",
+    preco: 66.99,
+    imagem: "img_02/Conjunto de Cristal.png",
+    loja: "mercado-livre",
+    link: "https://meli.la/2Tv1n1j"
+ },
+
+  {
+    id: 8,
+    nome: "Kit Protetor Solar Nivea Sun FPS 50 Corporal 200ml + ",
+    preco: 61.70,
+    imagem: "img_02/Kit NIVEA .png",
+    loja: "mercado-livre",
+    link: "https://meli.la/2GKsZvZ"
+ },
+
+ {
+    id: 9,
+    nome: "Kit 3 Cestos Organizadores De Bambu Multiuso Com Forro Cor Branco ",
+    preco: 39.90,
+    imagem: "img_02/Cestos Organizadores.png",
+    loja: "mercado-livre",
+    link: "https://meli.la/2ji7KLF"
+ },
+
+ {
+    id: 10,
+    nome: "Cesto De Roupa Suja De Bambu Com Tampa E Alças 70 Litros Bege Liso ",
+    preco: 59.99,
+    imagem: "img_02/Cesto de bambu .png",
+    loja: "mercado-livre",
+    link: "https://meli.la/2Uefgp3"
+ },
+
+ {
+    id: 11,
+    nome: "Espremedor frutas suco Elétrico Portatil Epsilon para Laranja e Limão 400ml Recarregável USB ",
+    preco: 48.99,
+    imagem: "img_02/Espremedor .png",
+    loja: "mercado-livre",
+    link: "https://meli.la/2VfDmq7"
+ }
 ];
 
 

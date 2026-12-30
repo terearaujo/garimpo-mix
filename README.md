@@ -35,7 +35,7 @@ Foram definidos os espaços destinados ao cabeçalho,
 banner principal, filtros, cards de produtos
 e rodapé.
 
-![Rascunho inicial](docs/01-rascunho.webp)
+![Rascunho inicial](img_03/rascunho.png)
 
 ### 02 — Interface de alta fidelidade
 
@@ -56,7 +56,7 @@ A interface foi estruturada em três visualizações:
 Também foram desenvolvidos componentes reutilizáveis
 para manter a consistência visual dos cards.
 
-![Interface de alta fidelidade](docs/02-alta-fidelidade.webp)
+![Interface de alta fidelidade](img_03/alta-fidelidade.png)
 
 ### 03 — Prototipagem interativa
 
@@ -75,7 +75,7 @@ As principais interações incluem:
 Essa etapa permitiu simular o fluxo de navegação
 antes da implementação do código.
 
-![Prototipagem interativa](docs/03-prototipagem.webp)
+![Prototipagem interativa](img_03/prototipagem.png)
 
 ### 04 — Desenvolvimento Front-end
 
